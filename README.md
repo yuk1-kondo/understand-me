@@ -8,6 +8,19 @@ Understand Me is an Even G2 app for listeners who are deaf or hard of hearing. I
 - **Built for:** Heads Up: Even Realities Hackathon (build week Nov 23–29, 2026)
 - **Runs on:** Even Hub simulator (no G2 hardware required to try it)
 
+## 日本語の説明（作者確認用 / Japanese summary for the author)
+
+**聞き取れたことと、正しく理解できたことは同じではありません。**
+
+Understand Me は、聞こえにくい人（難聴・ろう）のための Even G2 アプリです。Discord のボイスチャンネルや Telegram のボイスメッセージの字幕を、話者名つきでグラスに表示します。さらに一歩進んで、指示が出されると要点（期限・数量・作業内容・提出先）を抽出し、装着者に確認を求め、確認済みの理解を話者側のチャットへ書き戻します。人同士の会話に「チェックサム」を付ける仕組みです。
+
+- **課題**: ライブ字幕は「何と言ったか読めるか」を解決しましたが、「話者の意図どおりに理解できたか」は解決していません。木曜日と金曜日の聞き違いは、納期遅れになるまで見えません。
+- **仕組み（ティーチバックのループ）**: ①読む — 会話の字幕がレンズに流れる。②確認する — 指示の要点だけを抜き出したチェックサムカードを表示し、復唱と食い違った項目だけをハイライトする。③書き戻す — 確認（または修正）済みの内容をチャットへ投稿し、双方が「確認済みの記録」を共有する。
+- **構成**: `evenhub/`（Even Hub 公式シミュレータで検証済みの実アプリ）、`backend/core/`（FastAPI の字幕キュー＋ルールベースの照合エンジン、テスト43件）、`backend/discord_bot/`（DAVE 復号つき音声受信＋ローカル Whisper 文字起こし）、`backend/telegram_bot/`（同じ照合ループをボイスメモで実行）。
+- **判定方式**: 要点抽出と比較はルールベースでオフライン動作。任意で Jev（TypeSafe AI）による指示判定・同意判定を追加できます。外部連携は Track 01 の範囲である Discord と Telegram のみです。
+- **デモ動画**: https://youtu.be/5RV5ImH2eFw （2分55秒、Discord 実音声＋シミュレータ、Telegram カット、英語ナレーション）
+- **提出状況**: 2026-11-29 に DoraHacks へ提出済み（審査中）。審査は 11/30〜12/1、Demo Day は 12/3 です。
+
 ## The problem
 
 Live captions solved "can I read what was said?" They did not solve "did I understand it the way the speaker meant?" A misheard deadline — Thursday vs. Friday — is invisible until it becomes a missed delivery. Understand Me closes that gap with a teach-back loop on the glasses:
